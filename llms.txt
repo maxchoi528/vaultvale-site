@@ -1,0 +1,12 @@
+# VaultVale — HearthCraft Lab
+> Local-first 16-bit pixel homestead & subterranean knowledge cavern plugin + companion theme for Obsidian.
+
+## Key URLs
+- Homepage & Live Interactive Browser Sandbox: https://vaultvale.pages.dev/
+- Privacy & Network Disclosure: https://vaultvale.pages.dev/privacy/
+- Obsidian Plugin Repository: https://github.com/maxchoi528/vaultvale-obsidian
+- Companion Theme (VaultVale Hearthwood): https://github.com/maxchoi528/vaultvale-theme
+
+## Pricing & Licensing
+- Free Core: Sunlit Clover Meadow biome, daily note crops, campfire focus timer, top 2 subterranean strata clickable navigation, PNG postcard export.
+- Pro ($14.90 one-time or $3.99/mo via Gumroad, up to 3 devices): 6 biomes, 4 subterranean strata + custom folder pinning, offline WebAudio hearth & rain synthesizer, custom decor, 4K watermark-free postcard export.

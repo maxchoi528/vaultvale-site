@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — VaultVale (HearthCraft Lab)</title>
+  <link rel="icon" type="image/png" href="../assets/icon-128.png" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="../assets/icon-128.png" alt="HearthCraft Lab Lantern" width="30" height="30" />
+        <span>VaultVale · HearthCraft Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#pricing">Free vs Pro</a>
+      </div>
+    </div>
+  </nav>
+  <main class="wrap prose-narrow">
+    <h1>Privacy &amp; Network Disclosure</h1>
+    <p><strong>VaultVale</strong> and <strong>VaultVale Hearthwood</strong> are built with a strict local-first architecture by HearthCraft Lab.</p>
+    <h2>1. Your Notes Never Leave Your Device</h2>
+    <p>All vault scanning (word counts, task checkboxes, folder hierarchies, and backlink counts), pixel rendering, WebAudio synthesis, and postcard exports execute 100% locally inside Obsidian on your machine. Neither note content nor filenames are transmitted to any server.</p>
+    <h2>2. Sole Outbound Network Call (Optional Pro License)</h2>
+    <p>When you optionally purchase a Pro license on Gumroad and enter your key in Obsidian Settings, VaultVale sends a single HTTPS POST request to <code>https://api.gumroad.com/v2/licenses/verify</code> containing only your license key and product ID to validate your device limit (up to 3 devices) and refresh status every 72 hours. Free Core users trigger zero outbound network requests.</p>
+    <h2>3. No Ads, No Telemetry</h2>
+    <p>VaultVale contains zero advertising SDKs, zero tracking cookies, and zero hidden analytics beacons inside the Obsidian plugin or theme.</p>
+    <p><a class="btn" href="/">Back to VaultVale Home</a></p>
+  </main>
+</body>
+</html>

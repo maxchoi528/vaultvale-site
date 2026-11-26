@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultVale — 16-Bit Pixel Homestead &amp; Subterranean Cavern for Obsidian</title>
+  <meta name="description" content="Turn your Obsidian daily notes, tasks, and folder links into a living 16-bit pixel homestead and clickable subterranean knowledge cavern. 100% local and offline." />
+  <link rel="canonical" href="https://vaultvale.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VaultVale — Living Pixel Homestead &amp; Knowledge Cavern for Obsidian" />
+  <meta property="og:description" content="Grow homestead crops from daily notes, ignite a cozy campfire focus timer, and explore your vault's folder strata underground." />
+  <meta property="og:url" content="https://vaultvale.pages.dev/" />
+  <meta property="og:image" content="https://vaultvale.pages.dev/assets/og-preview-1200x630.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VaultVale for Obsidian — HearthCraft Lab" />
+  <meta name="twitter:description" content="Playable right in your browser: turn Obsidian notes and backlinks into a living pixel homestead and subterranean cavern." />
+  <meta name="twitter:image" content="https://vaultvale.pages.dev/assets/og-preview-1200x630.png" />
+  <link rel="icon" type="image/png" href="./assets/icon-128.png" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VaultVale",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Windows, macOS, Linux, iOS, Android (Obsidian 1.5.0+)",
+    "url": "https://vaultvale.pages.dev/",
+    "offers": [
+      { "@type": "Offer", "price": "0.00", "priceCurrency": "USD", "name": "Free Core Plugin & Hearthwood Theme" },
+      { "@type": "Offer", "price": "14.90", "priceCurrency": "USD", "name": "VaultVale Pro Lifetime", "url": "https://yujun57.gumroad.com/l/vaultvale-pro-lifetime" },
+      { "@type": "Offer", "price": "3.99", "priceCurrency": "USD", "name": "VaultVale Pro Monthly", "url": "https://yujun57.gumroad.com/l/vaultvale-pro-monthly" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="./assets/icon-128.png" alt="HearthCraft Lab Lantern" width="30" height="30" />
+        <span>VaultVale · HearthCraft Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How Vaults Map</a>
+        <a href="#theme">Hearthwood Theme</a>
+        <a href="#pricing">Free vs Pro</a>
+        <a href="/privacy/">Privacy</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/maxchoi528/vaultvale-obsidian/releases/latest" target="_blank" rel="noopener">Get Free Plugin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Turn Your Obsidian Vault Into a Living Pixel Homestead &amp; Knowledge Cavern.</h1>
+      <p class="hero-lead">Every daily word grows your garden plots. Every folder and hub note carves a glowing subterranean stratum you can click to open right inside Obsidian—100% locally, with zero cloud tracking.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/maxchoi528/vaultvale-obsidian/releases/latest" target="_blank" rel="noopener">Download VaultVale (Free)</a>
+        <a class="btn btn-warm" href="https://yujun57.gumroad.com/l/vaultvale-pro-lifetime" target="_blank" rel="noopener">Unlock Pro Biomes ($14.90 Lifetime)</a>
+        <a class="btn" href="#theme">Free Hearthwood Theme</a>
+      </div>
+
+      <div class="sandbox-shell" aria-label="Playable VaultVale World Sandbox">
+        <div class="sandbox-bar">
+          <div id="vv-sb-metrics" class="sb-metrics"></div>
+          <div class="sb-controls">
+            <button type="button" id="vv-sb-write" class="btn btn-primary btn-sm">+ Write Daily Note (+160w)</button>
+            <button type="button" id="vv-sb-timer" class="btn btn-warm btn-sm"><span>Ignite Focus (<span id="vv-sb-clock">25:00</span>)</span></button>
+            <select id="vv-sb-biome" class="sb-select" aria-label="Preview world biome"></select>
+            <button type="button" id="vv-sb-audio" class="btn btn-sm">Sound: Off</button>
+            <button type="button" id="vv-sb-export" class="btn btn-sm">Export Postcard PNG</button>
+          </div>
+        </div>
+        <div class="sb-stage">
+          <canvas id="vv-sb-canvas"></canvas>
+        </div>
+        <div class="sb-footer">
+          <div class="sb-inspector">
+            <strong id="vv-sb-title">Try the interactive homestead above</strong>
+            <span id="vv-sb-body">Write simulated words to grow crops, toggle biomes, or click any underground crystal to inspect its linked note.</span>
+          </div>
+          <div class="sb-chip-groups">
+            <div class="sb-chip-group">
+              <span class="sb-chip-label">Companion</span>
+              <div id="vv-sb-companions" class="sb-chip-group"></div>
+            </div>
+            <div class="sb-chip-group">
+              <span class="sb-chip-label">Sky</span>
+              <div id="vv-sb-skies" class="sb-chip-group"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <h2>Real Vault Telemetry, Zero Busywork</h2>
+      <p class="section-lead">VaultVale reads your vault directly via Obsidian's local MetadataCache—no manual XP spreadsheets or external accounts.</p>
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th>Vault Activity</th>
+            <th>Surface &amp; Cavern Effect</th>
+            <th>Interactive Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Daily word count &amp; streak</strong></td>
+            <td>Grows Sunroot, Dewberry, Moonfern &amp; Hearthwheat across 4 stages</td>
+            <td>Click any garden bed to jump to recent daily logs</td>
+          </tr>
+          <tr>
+            <td><strong>Total markdown notes</strong></td>
+            <td>Upgrades homestead from Starter Cabin &rarr; Guild Study &rarr; Observatory Manor</td>
+            <td>Click the cottage to inspect overall vault stats</td>
+          </tr>
+          <tr>
+            <td><strong>Top folders &amp; backlink hubs</strong></td>
+            <td>Generates glowing crystal clusters, ancient tomes, signposts &amp; chests underground</td>
+            <td>Click any subterranean landmark to open that exact note</td>
+          </tr>
+          <tr>
+            <td><strong>Campfire Focus Timer</strong></td>
+            <td>Ignites the courtyard kettle and awards Focus Sparks for completed sessions</td>
+            <td>Optional offline WebAudio hearth &amp; rain soundscape (Pro)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="theme" class="section">
+      <div class="split-2">
+        <div>
+          <h2>Companion Free Theme: VaultVale Hearthwood</h2>
+          <p class="section-lead">Crafted with Obsidian CSS variables for calm long-form study. Switch between sunlit Hearthwood Parchment in daylight and high-contrast Subterranean Cavern Slate at night—completely free, with zero external font calls.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/maxchoi528/vaultvale-theme/releases/latest" target="_blank" rel="noopener">Get Hearthwood Theme (Free)</a>
+            <a class="btn" href="https://github.com/maxchoi528/vaultvale-obsidian" target="_blank" rel="noopener">Inspect Plugin Source</a>
+          </div>
+        </div>
+        <img class="theme-showcase-img" src="./assets/theme-preview.png" width="512" height="288" alt="VaultVale Hearthwood theme side-by-side preview showing warm light parchment and deep slate dark mode" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Start Free Forever, Upgrade for Full Biomes</h2>
+      <p class="section-lead">The core homestead, daily farming, campfire focus timer, top 2 subterranean strata, and postcard exports are free with no account required.</p>
+      <div class="split-2">
+        <article class="tier-panel">
+          <strong>Free Core</strong>
+          <div class="tier-price">$0 <span>forever</span></div>
+          <ul class="tier-list">
+            <li>Sunlit Clover Meadow biome + real-time Dawn/Day/Dusk/Night sky</li>
+            <li>All 4 original pixel companions (Ember Fox, Barn Owl, Moss Wisp, Slate Cat)</li>
+            <li>Top 2 Subterranean Strata (Loam &amp; Moss) with clickable note navigation</li>
+            <li>Campfire Focus Timer &amp; PNG Postcard export</li>
+            <li>Mobile &amp; Desktop compatible (<code>isDesktopOnly: false</code>)</li>
+          </ul>
+          <a class="btn" href="https://github.com/maxchoi528/vaultvale-obsidian/releases/latest" target="_blank" rel="noopener">Install Free Version</a>
+        </article>
+        <article class="tier-panel is-pro">
+          <strong>VaultVale Pro · Up to 3 Devices</strong>
+          <div class="tier-price">$14.90 <span>one-time (or $3.99/mo)</span></div>
+          <ul class="tier-list">
+            <li>All 6 original seasonal &amp; subterranean biomes (Autumn, Blossom, Frost, Spore Grotto, Ember Sanctum)</li>
+            <li>Full 4-Stratum Cavern depth + custom folder-to-stratum pinning</li>
+            <li>100% offline WebAudio hearth fire &amp; rainfall synthesizer</li>
+            <li>Custom courtyard lantern &amp; decor placement</li>
+            <li>Watermark-free 4K pixel postcard poster export</li>
+          </ul>
+          <div class="cta-row" style="margin-bottom:0;">
+            <a class="btn btn-primary" href="https://yujun57.gumroad.com/l/vaultvale-pro-lifetime" target="_blank" rel="noopener">Buy Lifetime ($14.90)</a>
+            <a class="btn" href="https://yujun57.gumroad.com/l/vaultvale-pro-monthly" target="_blank" rel="noopener">Monthly ($3.99/mo)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>VaultVale by HearthCraft Lab · Zero-Server Local Obsidian Craft</span>
+      <div class="nav-links">
+        <a href="https://github.com/maxchoi528/vaultvale-obsidian" target="_blank" rel="noopener">Plugin GitHub</a>
+        <a href="https://github.com/maxchoi528/vaultvale-theme" target="_blank" rel="noopener">Theme GitHub</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/vaultvale-sandbox.js"></script>
+  <script>
+    window.mountVaultValeWebSandbox({
+      canvas: document.getElementById('vv-sb-canvas'),
+      inspectorTitle: document.getElementById('vv-sb-title'),
+      inspectorBody: document.getElementById('vv-sb-body'),
+      metricsHost: document.getElementById('vv-sb-metrics'),
+      timerLabel: document.getElementById('vv-sb-clock'),
+      timerBtn: document.getElementById('vv-sb-timer'),
+      audioBtn: document.getElementById('vv-sb-audio'),
+      biomeSelect: document.getElementById('vv-sb-biome'),
+      writeBtn: document.getElementById('vv-sb-write'),
+      exportBtn: document.getElementById('vv-sb-export'),
+      companionHost: document.getElementById('vv-sb-companions'),
+      skyHost: document.getElementById('vv-sb-skies')
+    });
+  </script>
+</body>
+</html>
